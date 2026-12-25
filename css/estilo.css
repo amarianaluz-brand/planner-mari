@@ -14,7 +14,8 @@ h1,h2,h3,p{margin:0}
 #topo nav a:first-child{margin-left:auto}#topo nav a:last-child{margin-right:auto}
 #topo nav a[aria-current]{color:var(--texto);border-color:var(--texto)}
 #abre,#salva{padding:10px 0;white-space:nowrap}#salva{font-weight:600}
-#dr-cod{width:100%;padding:10px 12px;margin-bottom:10px;border:1px solid var(--fio);border-radius:8px;background:#fff}
+.google{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--fio);border-radius:8px;background:#fff;color:#1f1f1f;font-weight:600}
+.comeca{flex-wrap:wrap}.convite{order:3;flex-basis:100%;text-align:center;padding-top:20px;border-top:1px solid var(--fio)}.convite p{margin:0 0 12px}
 /* folha */
 #mesa{max-width:var(--larg);margin:8px auto 0;position:relative}
 .folha{position:relative;background:var(--papel);box-shadow:0 1px 2px #5a452033,0 14px 36px #5a45201f;min-height:1123px}

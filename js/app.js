@@ -87,7 +87,7 @@ const desenho = c => `<img class="arte" src="${c.img}" alt="">`;
 function capa() {
   const c = CAPAS[S.cfg.capa];
   return `<article class="folha capa" data-b="capa" style="--tc:${c.tinta}">${desenho(c)}<div class="etiqueta"><span>Planner</span><strong>${S.cfg.ano}</strong><input id="nome" aria-label="Seu nome" placeholder="escreva seu nome" maxlength="40" value="${esc(S.cfg.nome)}"></div></article>
-  <div class="comeca"><a class="botao" href="#i/0">Começar pelas reflexões</a><div class="capas" role="group" aria-label="Escolher a capa">${CAPAS.map((x, i) => `<button type="button" data-capa="${i}" aria-pressed="${i === S.cfg.capa}" aria-label="Capa ${x.nome}">${desenho(x)}</button>`).join('')}</div></div>`;
+  <div class="comeca"><a class="botao" href="#i/0">Começar pelas reflexões</a>${typeof convite === 'function' ? convite() : ''}<div class="capas" role="group" aria-label="Escolher a capa">${CAPAS.map((x, i) => `<button type="button" data-capa="${i}" aria-pressed="${i === S.cfg.capa}" aria-label="Capa ${x.nome}">${desenho(x)}</button>`).join('')}</div></div>`;
 }
 const vira = () => `<div class="vira">${R.s > 0 ? `<a href="${R.base}${R.s - 1}">‹ ${R.l[R.s - 1][0]}</a>` : '<span></span>'}${R.s < R.l.length - 1 ? `<a href="${R.base}${R.s + 1}">${R.l[R.s + 1][0]} ›</a>` : R.t === 'i' ? `<a href="#m/1/0">Janeiro ›</a>` : '<span></span>'}</div>`;
 function topo() {
@@ -213,7 +213,7 @@ function ajustes() {
   dlg.innerHTML = `<h2 id="aj-t">Ajustes</h2><h3>Letra</h3>${op('letra', LETRAS, x => `style="font:${x[1]}px '${x[0]}'"`)}<h3>Cor da caneta</h3>${op('tinta', TINTAS, x => `style="color:${x[1]}"`)}
   <h3><label for="aj-ano">Ano do planner</label></h3><input id="aj-ano" type="number" min="2000" max="2100" value="${S.cfg.ano}">
   <h3>Google Drive</h3>${painelDrive()}
-  <h3>Backup e PDF</h3><p>Sem o Drive ligado, tudo o que você escreve fica só neste navegador. Baixe um backup de vez em quando.</p><div class="ops"><button type="button" id="baixar">Baixar backup</button><button type="button" id="abrir">Restaurar backup</button><button type="button" id="imprimir">Salvar página em PDF</button></div><input type="file" id="arq" accept="application/json,.json" hidden>
+  <h3>Backup e PDF</h3><p>Sem entrar com o Google, tudo o que você escreve fica só neste navegador. Baixe um backup de vez em quando.</p><div class="ops"><button type="button" id="baixar">Baixar backup</button><button type="button" id="abrir">Restaurar backup</button><button type="button" id="imprimir">Salvar página em PDF</button></div><input type="file" id="arq" accept="application/json,.json" hidden>
   <form method="dialog"><button class="botao">Pronto</button></form>`;
 }
 document.addEventListener('click', e => { if (e.target.id === 'abre') { ajustes(); dlg.showModal(); } });
