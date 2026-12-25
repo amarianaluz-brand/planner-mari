@@ -11,7 +11,7 @@ const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')
 
 // Peças
 const campo = (k, rotulo, linhas = 1, cls = '') =>
-  `<div class="campo ${cls}" data-b="${k}"><textarea data-k="${k}" rows="${linhas}" aria-label="${esc(rotulo)}" spellcheck="false">${esc(val(k))}</textarea></div>`;
+  `<div class="campo ${cls}" data-b="${k}"><textarea data-k="${k}" rows="${linhas}" style="--r:${linhas}" aria-label="${esc(rotulo)}" spellcheck="false">${esc(val(k))}</textarea></div>`;
 const num = (k, rotulo) => `<input data-k="${k}" data-soma inputmode="decimal" aria-label="${esc(rotulo)}" value="${esc(val(k))}">`;
 const cor = k => { const i = parseInt(val(k), 10); return CORES[i] ? `style="--m:${CORES[i].c}"` : ''; };
 const ponto = (k, rotulo, dentro = '', cls = '') =>
