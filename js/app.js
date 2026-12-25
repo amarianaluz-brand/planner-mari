@@ -26,13 +26,15 @@ catch { falhou = true; try { localStorage.setItem(GUARDA + '-recuperar', localSt
 let relogio, pendente = false;
 function gravar() {
   clearTimeout(relogio); if (!pendente) return;
-  try { localStorage.setItem(GUARDA, JSON.stringify(S)); pendente = false; }
+  try { localStorage.setItem(GUARDA, JSON.stringify(S)); pendente = false; dispatchEvent(new Event('guardou')); }
   catch { avisar('Não consegui salvar neste aparelho. Faça um backup em Ajustes.'); }
 }
 const salvar = () => { pendente = true; clearTimeout(relogio); relogio = setTimeout(gravar, 300); };
 const ano = () => S.cfg.ano + '/';
 const guardar = (k, v) => { if (v === '') delete S.v[k]; else S.v[k] = v; salvar(); };
-let tAviso; function avisar(t) { $('#aviso').textContent = t; $('#aviso').classList.add('ve'); clearTimeout(tAviso); tAviso = setTimeout(() => $('#aviso').classList.remove('ve'), 4500); }
+// O aviso entra na janela de Ajustes quando ela está aberta; senão ficaria atrás dela
+const caixaAviso = $('#aviso'); let tAviso;
+function avisar(t) { ($('dialog[open]') || document.body).append(caixaAviso); caixaAviso.textContent = t; caixaAviso.classList.add('ve'); clearTimeout(tAviso); tAviso = setTimeout(() => caixaAviso.classList.remove('ve'), 4500); }
 
 // Dinheiro: aceita 1.234,56, 1234,56 e 1234.56
 const valor = t => { t = String(t).replace(/[^\d.,-]/g, ''); if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.'); else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, ''); return parseFloat(t) || 0; };
@@ -89,7 +91,8 @@ function capa() {
 }
 const vira = () => `<div class="vira">${R.s > 0 ? `<a href="${R.base}${R.s - 1}">‹ ${R.l[R.s - 1][0]}</a>` : '<span></span>'}${R.s < R.l.length - 1 ? `<a href="${R.base}${R.s + 1}">${R.l[R.s + 1][0]} ›</a>` : R.t === 'i' ? `<a href="#m/1/0">Janeiro ›</a>` : '<span></span>'}</div>`;
 function topo() {
-  $('#topo').innerHTML = `<a class="marca" href="#capa">Planner <em>${S.cfg.ano}</em></a><nav aria-label="Páginas desta seção">${R.l ? R.l.map((p, i) => `<a href="${R.base}${i}" ${i === R.s ? 'aria-current="page"' : ''}>${p[0]}</a>`).join('') : ''}</nav><button type="button" id="abre">Ajustes</button>`;
+  $('#topo').innerHTML = `<a class="marca" href="#capa">Planner <em>${S.cfg.ano}</em></a><nav aria-label="Páginas desta seção">${R.l ? R.l.map((p, i) => `<a href="${R.base}${i}" ${i === R.s ? 'aria-current="page"' : ''}>${p[0]}</a>`).join('') : ''}</nav><button type="button" id="salva">Salvar</button><button type="button" id="abre">Ajustes</button>`;
+  if (typeof estado === 'function') estado(situacao);
   centraliza($('#topo [aria-current]'));
 }
 function abas() {
@@ -209,7 +212,8 @@ function ajustes() {
   const op = (n, l, f) => `<div class="ops">${l.map((x, i) => `<button type="button" data-cfg="${n}" data-i="${i}" aria-pressed="${S.cfg[n] === i}" ${f(x)}>${x[0]}</button>`).join('')}</div>`;
   dlg.innerHTML = `<h2 id="aj-t">Ajustes</h2><h3>Letra</h3>${op('letra', LETRAS, x => `style="font:${x[1]}px '${x[0]}'"`)}<h3>Cor da caneta</h3>${op('tinta', TINTAS, x => `style="color:${x[1]}"`)}
   <h3><label for="aj-ano">Ano do planner</label></h3><input id="aj-ano" type="number" min="2000" max="2100" value="${S.cfg.ano}">
-  <h3>Seus dados</h3><p>Tudo o que você escreve fica só neste aparelho, neste navegador. Baixe um backup de vez em quando.</p><div class="ops"><button type="button" id="baixar">Baixar backup</button><button type="button" id="abrir">Restaurar backup</button><button type="button" id="imprimir">Salvar página em PDF</button></div><input type="file" id="arq" accept="application/json,.json" hidden>
+  <h3>Google Drive</h3>${painelDrive()}
+  <h3>Backup e PDF</h3><p>Sem o Drive ligado, tudo o que você escreve fica só neste navegador. Baixe um backup de vez em quando.</p><div class="ops"><button type="button" id="baixar">Baixar backup</button><button type="button" id="abrir">Restaurar backup</button><button type="button" id="imprimir">Salvar página em PDF</button></div><input type="file" id="arq" accept="application/json,.json" hidden>
   <form method="dialog"><button class="botao">Pronto</button></form>`;
 }
 document.addEventListener('click', e => { if (e.target.id === 'abre') { ajustes(); dlg.showModal(); } });

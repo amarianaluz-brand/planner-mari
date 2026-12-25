@@ -13,7 +13,8 @@ h1,h2,h3,p{margin:0}
 #topo nav a{padding:10px;white-space:nowrap;color:var(--suave);border-bottom:2px solid transparent}
 #topo nav a:first-child{margin-left:auto}#topo nav a:last-child{margin-right:auto}
 #topo nav a[aria-current]{color:var(--texto);border-color:var(--texto)}
-#abre{padding:10px 0}
+#abre,#salva{padding:10px 0;white-space:nowrap}#salva{font-weight:600}
+#dr-cod{width:100%;padding:10px 12px;margin-bottom:10px;border:1px solid var(--fio);border-radius:8px;background:#fff}
 /* folha */
 #mesa{max-width:var(--larg);margin:8px auto 0;position:relative}
 .folha{position:relative;background:var(--papel);box-shadow:0 1px 2px #5a452033,0 14px 36px #5a45201f;min-height:1123px}
@@ -117,7 +118,7 @@ body[data-tipo=s]{--larg:min(1280px,calc(100vw - 210px))}body[data-tipo=s] .folh
 .cores{display:flex;gap:2px}.cores button{width:34px;height:40px;padding:0;display:grid;place-items:center}.cores button::before{content:'';width:24px;height:24px;border-radius:6px;background:var(--c)}.cores button[aria-pressed=true]::before{box-shadow:0 0 0 2px #2F2D29,0 0 0 4px #FFFCF4}
 #ajustes{border:0;border-radius:16px;background:var(--papel);color:var(--texto);padding:30px;max-width:460px;width:calc(100% - 32px)}#ajustes::backdrop{background:#2f2d2980}#ajustes h2{font:400 30px var(--did)}#ajustes h3{margin:22px 0 8px}#ajustes form{margin-top:26px}
 .ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ops button{border:1px solid var(--fio);border-radius:8px;padding:8px 14px}.ops button[aria-pressed=true]{border-color:var(--texto);background:var(--painel)}#aj-ano{width:120px;border-bottom:1px solid var(--fio)}
-#aviso{position:fixed;z-index:40;bottom:90px;left:50%;translate:-50% 0;background:#2F2D29;color:#fff;padding:12px 18px;border-radius:10px;visibility:hidden;max-width:90vw}#aviso.ve{visibility:visible}
+#aviso{position:fixed;z-index:40;bottom:90px;width:max-content;left:50%;translate:-50% 0;background:#2F2D29;color:#fff;padding:12px 18px;border-radius:10px;visibility:hidden;max-width:90vw}#aviso.ve{visibility:visible}
 @media(max-width:1100px){.ts-pe{grid-template-columns:1fr 1fr}}
 @media(max-width:940px){
  body[data-tipo=s]{--larg:100%}
@@ -126,7 +127,7 @@ body[data-tipo=s]{--larg:min(1280px,calc(100vw - 210px))}body[data-tipo=s] .folh
  #estojo{bottom:calc(56px + env(safe-area-inset-bottom))}#mesa{margin-top:0}.vira,.comeca{padding-inline:20px}
 }
 @media(max-width:640px){
- #topo{padding:0 14px;gap:12px}.marca{font-size:0}.marca em{font-size:20px}
+ #aviso{bottom:126px} #topo{padding:0 14px;gap:12px}.marca{font-size:0}.marca em{font-size:20px}
  .papel{padding:46px 20px 40px}.folha{min-height:0}.moldura{padding:14px}.moldura .papel{padding:24px 10px;min-height:0;border-radius:18px}.nome-mes{font-size:38px;margin-bottom:18px}
  .g2,.g3,.daily,.larga,.estreita,.reguas{grid-template-columns:1fr}.g4,.circulos,.anual,.meses{grid-template-columns:1fr 1fr}.daily{gap:0}.anual{gap:24px 18px}
  .circulos{margin-inline:-14px}.circulos section{padding-top:12%}.circulos h3{font-size:18px}.circulos textarea{font-size:19px;line-height:23px;height:84px}
