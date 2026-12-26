@@ -1,5 +1,5 @@
 // Entrada com o Google. Carrega antes de tudo: na volta, o endereço traz a autorização, que sai dele aqui.
-const CLIENTE = 'ID_DO_CLIENTE_GOOGLE'; // identificador público do app no Google, não é senha
+const CLIENTE = '650269942355-8mftkkd9o3qtf323961bou65hc6ltd8r.apps.googleusercontent.com'; // identificador público do app no Google, não é senha
 const ESCOPO = 'https://www.googleapis.com/auth/drive.file'; // só os arquivos que o próprio planner criar
 const G_TOK = 'planner-mari-token', G_IDA = 'planner-mari-ida';
 const lerJson = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
